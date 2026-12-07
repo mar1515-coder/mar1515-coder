@@ -1,0 +1,93 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.07",
+  "_id": "ucMXUaIBwOlBe6c2pckD",
+  "_score": 1,
+  "_source": {
+    "agent": {
+      "ip": "192.168.135.130",
+      "name": "ubuntu-server-2404",
+      "id": "001"
+    },
+    "data": {
+      "srcip": "192.168.135.129",
+      "dstuser": "mrusnak",
+      "srcport": "35746"
+    },
+    "rule": {
+      "mail": false,
+      "level": 10,
+      "hipaa": [
+        "164.312.b"
+      ],
+      "pci_dss": [
+        "11.4",
+        "10.2.4",
+        "10.2.5"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "description": "sshd: brute force trying to get access to the system. Authentication failed.",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failures"
+      ],
+      "nist_800_53": [
+        "SI.4",
+        "AU.14",
+        "AC.7"
+      ],
+      "frequency": 8,
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "firedtimes": 1,
+      "mitre": {
+        "technique": [
+          "Brute Force"
+        ],
+        "id": [
+          "T1110"
+        ],
+        "tactic": [
+          "Credential Access"
+        ]
+      },
+      "id": "5763"
+    },
+    "full_log": "Dec 07 15:20:31 ubuntu-server sshd[2528]: Failed password for mrusnak from 192.168.135.129 port 35746 ssh2",
+    "id": "1796656831.23898",
+    "timestamp": "2026-12-07T15:20:31.275+0000",
+    "predecoder": {
+      "hostname": "ubuntu-server",
+      "program_name": "sshd",
+      "timestamp": "Dec 07 15:20:31"
+    },
+    "previous_output": "Dec 07 15:20:27 ubuntu-server sshd[2525]: Failed password for mrusnak from 192.168.135.129 port 35724 ssh2\nDec 07 15:20:27 ubuntu-server sshd[2527]: Failed password for mrusnak from 192.168.135.129 port 35736 ssh2\nDec 07 15:20:27 ubuntu-server sshd[2526]: Failed password for mrusnak from 192.168.135.129 port 35728 ssh2\nDec 07 15:20:27 ubuntu-server sshd[2528]: Failed password for mrusnak from 192.168.135.129 port 35746 ssh2\nDec 07 15:20:24 ubuntu-server sshd[2525]: Failed password for mrusnak from 192.168.135.129 port 35724 ssh2\nDec 07 15:20:24 ubuntu-server sshd[2528]: Failed password for mrusnak from 192.168.135.129 port 35746 ssh2\nDec 07 15:20:24 ubuntu-server sshd[2527]: Failed password for mrusnak from 192.168.135.129 port 35736 ssh2",
+    "manager": {
+      "name": "wazuh-server"
+    },
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "input": {
+      "type": "log"
+    },
+    "@timestamp": "2026-12-07T15:20:31.275Z",
+    "location": "journald"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-07T15:20:31.275Z"
+    ],
+    "@timestamp": [
+      "2026-12-07T15:20:31.275Z"
+    ]
+  }
+}

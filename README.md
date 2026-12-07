@@ -29,24 +29,45 @@ I’m actively transitioning into cybersecurity and seeking onsite, hybrid, or r
 
 ---
 
+### SOC Home Lab Architecture
+
+To practice end-to-end threat detection, log ingestion, and alert triage, I built an isolated multi-VM security operations lab in **VMware Workstation Pro** on a private NAT network (`192.168.135.0/24`).
+
+```mermaid
+flowchart LR
+    subgraph NAT["VMware Isolated NAT Network (192.168.135.0/24)"]
+        KALI["<b>Kali Linux 2026.3</b><br/>Simulated Attacker<br/>Nmap / Hydra"]
+        UBUNTU["<b>Ubuntu Server 24.04 LTS</b><br/>Monitored Target (192.168.135.130)<br/>OpenSSH + Wazuh Agent (ID: 001)"]
+        WAZUH["<b>Wazuh 4.14.11</b><br/>SIEM & Detection Engine (192.168.135.131)<br/>Manager, Indexer & Dashboard"]
+    end
+
+    KALI -- "1. Recon (T1046) & SSH Brute-Force (T1110.001)<br/>TCP/22" --> UBUNTU
+    UBUNTU -- "2. /var/log/auth.log & FIM Telemetry<br/>TCP/1514" --> WAZUH
+    WAZUH -- "3. Rule 5760 / 5763 Alert Triage<br/>HTTPS/443" --> ANALYST["<b>SOC Analyst Workstation</b><br/>Triage, JSON Inspection & Reporting"]
+```
+
+| Virtual Machine | Role | IP Address | Key Tooling & Telemetry |
+|-----------------|------|------------|-------------------------|
+| **Wazuh 4.14.11** | SIEM / Detection Engine | `192.168.135.131` | Wazuh Manager, Indexer, Dashboard, `sshd` ruleset |
+| **Ubuntu Server 24.04** | Monitored Linux Endpoint | `192.168.135.130` | OpenSSH Server, `wazuh-agent` (`001`), `/var/log/auth.log` |
+| **Kali Linux 2026.3** | Adversary Simulation Host | `192.168.135.129` | `nmap`, `hydra` (MITRE ATT&CK `T1046` & `T1110`) |
+
+---
+
 ### Hands-On Labs & Projects
 
-I’m currently building practical SOC and GRC skills through structured labs. All write-ups, screenshots, and lessons learned will be documented here as I complete them.
+I’m building practical SOC and GRC skills through structured, repeatable labs. All write-ups, architecture notes, screenshots, and triage reports are documented in this repository.
 
 | Lab | Focus Area | Status | Link |
 |-----|------------|--------|------|
-| **Lab 01** | SIEM / Log Analysis & Alert Triage | 🟡 Planned | Coming soon |
-| **Lab 02** | Incident Response Playbook & Simulation | 🟡 Planned | Coming soon |
-| **Lab 03** | Vulnerability Management & Risk Assessment | 🟡 Planned | Coming soon |
-| **Lab 04** | GRC / Compliance Mapping (NIST CSF or similar) | 🟡 Planned | Coming soon |
+| **Lab 01** | Multi-VM Lab Build & Image Integrity Verification | 🟢 Completed | [View Lab Write-Up](labs/wazuh-lab-setup/README.md) |
+| **Lab 02** | SSH Brute-Force Detection & SOC Triage (`T1110`) | 🟢 Completed | [View Lab Write-Up](labs/wazuh-ssh-bruteforce/README.md) |
 
 <details>
 <summary><strong>Lab Progress Tracker</strong></summary>
 
-- [ ] Lab 01 – SIEM & Alert Triage  
-- [ ] Lab 02 – Incident Response Simulation  
-- [ ] Lab 03 – Vulnerability & Risk Assessment  
-- [ ] Lab 04 – Compliance Framework Mapping  
+- [x] Lab 01 – Multi-VM Lab Build & Image Integrity Verification (`SHA256` / `SHA512`)  
+- [x] Lab 02 – SSH Brute-Force Simulation, Alert Triage & MITRE Mapping (`Rule 5760` / `5763`)  
 
 </details>
 
@@ -93,7 +114,7 @@ I’m currently building practical SOC and GRC skills through structured labs. A
 
 - Building hands-on SOC and GRC lab experience
 - Strengthening practical skills in log analysis, incident response, and compliance frameworks
-- Preparing for mid-level cybersecurity roles
+- Preparing for entry or mid-level cybersecurity roles
 
 ---
 
