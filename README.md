@@ -62,14 +62,9 @@ I’m building practical SOC and GRC skills through structured, repeatable labs.
 |-----|------------|--------|------|
 | **Lab 01** | Multi-VM Lab Build & Image Integrity Verification | 🟢 Completed | [View Lab Write-Up](labs/wazuh-lab-setup/README.md) |
 | **Lab 02** | SSH Brute-Force Detection & SOC Triage (`T1110`) | 🟢 Completed | [View Lab Write-Up](labs/wazuh-ssh-bruteforce/README.md) |
+| **Lab 03** | Linux Host Hardening & NIST 800-53 Compliance Assessment | 🟢 Completed | [View Lab Write-Up](labs/linux-hardening-grc/README.md) |
 
-<details>
-<summary><strong>Lab Progress Tracker</strong></summary>
 
-- [x] Lab 01 – Multi-VM Lab Build & Image Integrity Verification (`SHA256` / `SHA512`)  
-- [x] Lab 02 – SSH Brute-Force Simulation, Alert Triage & MITRE Mapping (`Rule 5760` / `5763`)  
-
-</details>
 
 ---
 
