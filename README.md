@@ -1,7 +1,8 @@
 # Michael Rusnak
 
-**CompTIA Security+ Certified** | Transitioning into Cybersecurity  
-Aspiring **SOC Analyst** & **GRC Analyst**
+**CompTIA Security+ Certified | Security Operations | GRC**  
+**Aspiring Cybersecurity Engineer**
+
 
 [![CompTIA Security+](https://img.shields.io/badge/CompTIA-Security%2B-brightgreen?style=for-the-badge&logo=comptia)](https://www.comptia.org/certifications/security)
 [![Open to Work](https://img.shields.io/badge/Status-Open%20to%20Work-success?style=for-the-badge)](https://www.linkedin.com/in/michael-rusnak-576567b7)
@@ -31,20 +32,75 @@ I’m actively transitioning into cybersecurity and seeking onsite, hybrid, or r
 
 ### SOC Home Lab Architecture
 
-To practice end-to-end threat detection, log ingestion, and alert triage, I built an isolated multi-VM security operations lab in **VMware Workstation Pro** on a private NAT network (`192.168.135.0/24`).
+To practice threat detection, log ingestion, incident investigation,
+and automated response, I built an isolated multi-VM security operations
+lab using **VMware Workstation Pro**.
+
+The virtual machines operate on a private NAT network
+(`192.168.135.0/24`).
+
+The Wazuh dashboard is accessed through a web browser on the
+Windows host, outside the virtual-machine environment.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "20px"}}}%%
 flowchart LR
-    subgraph NAT["VMware Isolated NAT Network (192.168.135.0/24)"]
-        KALI["<b>Kali Linux 2026.3</b><br/>Simulated Attacker<br/>Nmap / Hydra"]
-        UBUNTU["<b>Ubuntu Server 24.04 LTS</b><br/>Monitored Target (192.168.135.130)<br/>OpenSSH + Wazuh Agent (ID: 001)"]
-        WAZUH["<b>Wazuh 4.14.11</b><br/>SIEM & Detection Engine (192.168.135.131)<br/>Manager, Indexer & Dashboard"]
+
+    subgraph NAT["VMware NAT Lab Network - 192.168.135.0/24"]
+        direction LR
+
+        KALI["KALI LINUX 2026.3<br/>192.168.135.129<br/>Simulated Attacker<br/>Nmap / Hydra"]
+
+        UBUNTU["UBUNTU SERVER 24.04<br/>192.168.135.130<br/>Monitored Endpoint<br/>OpenSSH / Wazuh Agent"]
+
+        WAZUH["WAZUH SIEM 4.14.11<br/>192.168.135.131<br/>Manager / Indexer<br/>Detection Engine"]
     end
 
-    KALI -- "1. Recon (T1046) & SSH Brute-Force (T1110.001)<br/>TCP/22" --> UBUNTU
-    UBUNTU -- "2. /var/log/auth.log & FIM Telemetry<br/>TCP/1514" --> WAZUH
-    WAZUH -- "3. Rule 5760 / 5763 Alert Triage<br/>HTTPS/443" --> ANALYST["<b>SOC Analyst Workstation</b><br/>Triage, JSON Inspection & Reporting"]
+    ANALYST["WINDOWS HOST<br/>SOC Analyst Browser<br/>Wazuh Dashboard<br/>Investigation / Reporting"]
+
+    KALI -->|"1. Authorized Lab Simulation<br/>T1046 / T1110.001"| UBUNTU
+
+    UBUNTU -->|"2. Authentication Logs<br/>FIM Events / TCP 1514"| WAZUH
+
+    WAZUH -->|"3. Dashboard Access<br/>HTTPS / TCP 443"| ANALYST
+
+    classDef attacker fill:#FDE8E8,stroke:#DC2626,color:#7F1D1D,stroke-width:2px;
+    classDef endpoint fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A,stroke-width:2px;
+    classDef siem fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:2px;
+    classDef analyst fill:#F3E8FF,stroke:#9333EA,color:#581C87,stroke-width:2px;
+
+    class KALI attacker;
+    class UBUNTU endpoint;
+    class WAZUH siem;
+    class ANALYST analyst;
+
+    style NAT fill:transparent,stroke:#64748B,stroke-width:2px,color:#E5E7EB
 ```
+
+### Security Monitoring Workflow
+
+1. **Attack Simulation:** Kali Linux generates authorized security
+   test activity against the Ubuntu endpoint.
+
+2. **Event Collection:** The Wazuh agent collects authentication
+   logs and file integrity monitoring events.
+
+3. **Detection:** The Wazuh Manager processes security events
+   using detection rules.
+
+4. **Investigation:** The analyst accesses the Wazuh dashboard
+   through a browser on the Windows host.
+
+5. **Response:** Security findings are investigated, documented,
+   and addressed through defensive remediation.
+
+### Lab Security Boundaries
+
+- VMware Workstation Pro hosts the isolated lab environment.
+- The lab uses a private NAT network.
+- Simulated activity is limited to authorized lab systems.
+- The Windows host provides browser-based access to Wazuh.
+- No production systems are included in the lab.
 
 | Virtual Machine | Role | IP Address | Key Tooling & Telemetry |
 |-----------------|------|------------|-------------------------|
