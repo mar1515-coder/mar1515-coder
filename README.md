@@ -56,7 +56,7 @@ flowchart LR
         WAZUH["WAZUH SIEM 4.14.11<br/>192.168.135.131<br/>Manager / Indexer<br/>Detection Engine"]
     end
 
-    ANALYST["WINDOWS HOST<br/>SOC Analyst Browser<br/>Wazuh Dashboard<br/>Investigation / Reporting"]
+    ANALYST["SOC Analyst Browser<br/>Wazuh Dashboard<br/>Investigation / Reporting"]
 
     KALI -->|"1. Authorized Lab Simulation<br/>T1046 / T1110.001"| UBUNTU
 
@@ -74,7 +74,7 @@ flowchart LR
     class WAZUH siem;
     class ANALYST analyst;
 
-    style NAT fill:transparent,stroke:#64748B,stroke-width:2px,color:#E5E7EB
+style NAT fill:transparent,stroke:#64748B,stroke-width:2px,color:#64748B    
 ```
 
 ### Security Monitoring Workflow
